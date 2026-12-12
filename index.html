@@ -34,6 +34,22 @@
         <label class="radio"><input type="radio" name="track" value="two"> Track Two: chapters 15–18 and 21 before 10–14</label>
       </fieldset>
 
+      <fieldset id="voice-settings">
+        <legend>Read aloud (Modern Greek pronunciation)</legend>
+        <label class="check"><input type="checkbox" id="voice-auto"> Read each Greek word aloud automatically</label>
+        <div class="voice-row">
+          <span>Speed</span>
+          <div class="seg-radio voice-rate">
+            <label><input type="radio" name="voice-rate" value="0.65"><span>Slow</span></label>
+            <label><input type="radio" name="voice-rate" value="0.85"><span>Normal</span></label>
+            <label><input type="radio" name="voice-rate" value="1"><span>Fast</span></label>
+          </div>
+        </div>
+        <label class="number" hidden>Voice <select id="voice-select"></select></label>
+        <button type="button" class="ghost" id="voice-test">🔊 Test: Ἐν ἀρχῇ ἦν ὁ λόγος</button>
+        <p class="help voice-status"></p>
+      </fieldset>
+
       <fieldset>
         <legend>During a lesson</legend>
         <label class="check"><input type="checkbox" id="opt-shuffle" checked> Shuffle cards</label>
@@ -217,6 +233,7 @@
         </div>
         <div class="card-front">
           <div id="prompt" class="prompt"></div>
+          <button type="button" class="speak-btn" id="speak-prompt" aria-label="Listen" title="Listen" hidden><span aria-hidden="true">🔊</span></button>
           <div id="case-tag" class="case-tag" hidden></div>
           <div id="hint" class="hint">Tap or press Space to reveal</div>
         </div>
@@ -312,6 +329,7 @@
           <div class="card-meta"><span>Parse this form</span><span id="parse-pos"></span></div>
           <div class="card-front">
             <div id="parse-form" class="prompt greek" lang="grc"></div>
+            <button type="button" class="speak-btn" id="speak-form" aria-label="Listen" title="Listen" hidden><span aria-hidden="true">🔊</span></button>
           </div>
           <div id="parse-answer" class="card-back" hidden></div>
         </div>
@@ -337,6 +355,7 @@
     <p id="error" class="error" hidden></p>
   </main>
 
+  <script src="speech.js"></script>
   <script src="app.js"></script>
   <script src="parse.js"></script>
 </body>

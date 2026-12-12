@@ -676,6 +676,9 @@
       el.caseTag.textContent = caseLabel(card);
       el.caseTag.hidden = !card.kase;
     }
+    // Listen button for the Greek on the front; read it out if that's turned on.
+    $("speak-prompt").hidden = english || !window.GreekVoice || !GreekVoice.supported;
+    if (!english && window.GreekVoice && GreekVoice.auto) GreekVoice.speak(promptGreek(card));
 
     el.flipControls.hidden = exercise !== "flip";
     el.answerControls.hidden = exercise === "flip";
@@ -707,6 +710,15 @@
     el.btnWrong.disabled = false;
   }
 
+  // The Greek shown on the front of the card, as it should be read aloud.
+  function promptGreek(card) {
+    return round && round.phrase ? round.phrase.t.join(" ") : GreekVoice.headword(card.word.lemma);
+  }
+
+  function listenButton(text) {
+    return window.GreekVoice ? GreekVoice.button(text) : document.createTextNode("");
+  }
+
   function renderExample(card) {
     var ex = examples[card.id];
     if (!ex) return;
@@ -724,6 +736,8 @@
       p.appendChild(make("mark", null, m[2]));
       p.appendChild(document.createTextNode(m[3]));
     });
+    p.appendChild(document.createTextNode(" "));
+    p.appendChild(listenButton(ex.text.join(" ")));
     var ref = make("cite", null, ex.ref);
     ref.lang = "en";
     p.appendChild(ref);
@@ -737,7 +751,10 @@
     if (settings.direction === "english") {
       var greek = make("p", "answer-main greek", word.lemma);
       greek.lang = "grc";
+      greek.appendChild(document.createTextNode(" "));
+      greek.appendChild(listenButton(GreekVoice.headword(word.lemma)));
       el.answer.appendChild(greek);
+      if (window.GreekVoice && GreekVoice.auto) GreekVoice.speak(GreekVoice.headword(word.lemma));
     } else {
       el.answer.appendChild(make("p", "answer-main", card.meaning));
     }
@@ -799,6 +816,8 @@
     var greek = phraseNode(phrase);
     greek.lang = "grc";
     p.appendChild(greek);
+    p.appendChild(document.createTextNode(" "));
+    p.appendChild(listenButton(phrase.t.join(" ")));
     var ref = make("cite", null, phrase.ref + (card.kase ? " · " + card.word.lemma.split(/[,(]/)[0].trim() + " + " + card.kase : ""));
     ref.lang = "en";
     p.appendChild(ref);
@@ -1098,6 +1117,11 @@
     });
 
     el.card.addEventListener("click", reveal);
+    $("speak-prompt").addEventListener("click", function (e) {
+      e.stopPropagation();  // don't also flip the card
+      var card = currentCard();
+      if (card && window.GreekVoice) GreekVoice.speak(promptGreek(card));
+    });
     el.btnRight.addEventListener("click", markRight);
     el.btnWrong.addEventListener("click", markWrong);
     el.btnSkip.addEventListener("click", skip);

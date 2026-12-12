@@ -409,6 +409,20 @@ details.setup-block[open] > summary::after { content: "Done ⌃"; }
 .phrase-text mark { background: #fff2b3; color: inherit; border-radius: 4px; padding: 0 3px; }
 .tile .phrase-text mark { padding: 0 2px; }
 
+/* Read aloud */
+.speak-btn {
+  border: 1px solid var(--border); background: var(--surface); border-radius: 999px;
+  width: 36px; height: 36px; padding: 0; display: inline-grid; place-items: center;
+  font-size: 1rem; line-height: 1; vertical-align: middle; cursor: pointer;
+}
+.speak-btn:hover { border-color: var(--accent); background: #eef5fd; }
+.speak-btn:active { transform: scale(0.94); }
+.card-front .speak-btn { margin-top: 8px; }
+.example .speak-btn, .answer-main .speak-btn { width: 30px; height: 30px; font-size: 0.85rem; }
+.voice-row { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.voice-row .seg-radio { flex: 1; max-width: 280px; }
+#voice-test { margin-top: 6px; font-size: 0.9rem; padding: 8px 12px; }
+
 /* Matching */
 .match { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .match-col { display: grid; gap: 8px; align-content: start; }

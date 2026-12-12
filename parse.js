@@ -164,6 +164,9 @@
     round.checked = false;
     round.choice = {};
     el.form.textContent = item.f;
+    var voice = window.GreekVoice;
+    $("speak-form").hidden = !voice || !voice.supported;
+    if (voice && voice.auto) voice.speak(item.f);
     el.pos.textContent = wordById[item.w].part_of_speech;
     el.answer.hidden = true;
     el.answer.textContent = "";
@@ -365,6 +368,10 @@
     el.verbs.addEventListener("change", function () { settings.verbs = el.verbs.checked; save(); updateCount(); });
     el.start.addEventListener("click", function () { start(); });
     el.check.addEventListener("click", check);
+    $("speak-form").addEventListener("click", function () {
+      var item = current();
+      if (item && window.GreekVoice) window.GreekVoice.speak(item.f);
+    });
     el.next.addEventListener("click", next);
     el.skip.addEventListener("click", skip);
     el.again.addEventListener("click", function () {

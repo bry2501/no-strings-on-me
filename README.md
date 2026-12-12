@@ -30,6 +30,10 @@ Static flashcards for the Biblical Greek vocabulary in `greek_vocab.json`
     allowed); **I was right** overrides a miss.
   - **Matching game** (its own lesson): pair Greek words with their meanings, five at a time.
 - After each answer the card shows a New Testament verse that uses the word.
+- **Read aloud** in Modern Greek pronunciation: tap 🔊 on a card, verse, phrase or parsing form,
+  or turn on automatic reading in Settings (with speed and voice). It uses the device's own
+  Greek text-to-speech voice; polytonic spelling is converted to modern monotonic spelling
+  before it is read (ἐν ἀρχῇ ἦν → εν αρχή ην).
 - Missed cards come back later in the round. Skipped cards go to the end.
 - Spaced repetition: cards you get right come back after 1, 3, 7, 14, then 30 days; cards you
   miss come back the next day. Only your first answer to a card in a round counts.
