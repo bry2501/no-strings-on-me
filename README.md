@@ -37,8 +37,9 @@ Static flashcards for the Biblical Greek vocabulary in `greek_vocab.json`
 - Missed cards come back later in the round. Skipped cards go to the end.
 - Spaced repetition: cards you get right come back after 1, 3, 7, 14, then 30 days; cards you
   miss come back the next day. Only your first answer to a card in a round counts.
-- Prepositions get one card per case (διά + genitive, διά + accusative), and words like ἕως
-  get one card per use, so each meaning is learned and scheduled on its own.
+- Prepositions get one card per case, and words like ἕως get one card per use, so each meaning
+  is learned and scheduled on its own. In every lesson a preposition is shown with a real
+  object in that case (διὰ τοῦ προφήτου, διὰ τοῦτο) rather than a "+ genitive" label.
 - **Settings** holds what you rarely change: the textbook's Track One or Track Two chapter order
   for new words, shuffling, and repeating missed cards within a round.
 - Your settings, history and review schedule are saved in your browser.

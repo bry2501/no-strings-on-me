@@ -190,7 +190,6 @@
     return cards.filter(function (c) { return c.word === card.word && c !== card; });
   }
 
-  function caseLabel(card) { return card.kase ? "+ " + card.kase : ""; }
 
   // Progress saved before prepositions were split was stored under the word's id;
   // give each of the word's new cards a copy so nothing is lost.
@@ -665,16 +664,16 @@
     el.prompt.lang = english ? "en" : "grc";
     // Lessons from a part-of-speech page show the Greek word inside a real
     // phrase; the question is still just the word's meaning.
-    round.phrase = english ? null : phraseFor(card);
-    if (round.phrase) {
+    round.phrase = phraseFor(card);
+    if (round.phrase && !english) {
       el.prompt.textContent = "";
       el.prompt.appendChild(phraseNode(round.phrase));
       el.prompt.classList.add("in-phrase");
       el.caseTag.hidden = true;
     } else {
       el.prompt.textContent = english ? card.meaning : word.lemma;
-      el.caseTag.textContent = caseLabel(card);
-      el.caseTag.hidden = !card.kase;
+      // No "+ genitive" label: a preposition's case is shown by its phrase.
+      el.caseTag.hidden = true;
     }
     // Listen button for the Greek on the front; read it out if that's turned on.
     $("speak-prompt").hidden = english || !window.GreekVoice || !GreekVoice.supported;
@@ -795,10 +794,11 @@
 
   // ---------- phrases ----------
 
-  // A random New Testament phrase for the card, in lessons started from a
-  // part-of-speech page; null elsewhere or when the card has none.
+  // A random New Testament phrase for the card: always for prepositions (shown
+  // with a real object instead of "+ genitive"), and for every word in lessons
+  // started from a part-of-speech page. Null when the card has none.
   function phraseFor(card) {
-    var list = round && round.topic && phrases[card.id];
+    var list = round && (round.topic || card.kase) && phrases[card.id];
     return list && list.length ? list[Math.floor(Math.random() * list.length)] : null;
   }
 
@@ -1007,7 +1007,8 @@
     round.missed.forEach(function (id) {
       var card = cardById[id];
       var li = make("li");
-      var greek = make("span", "greek", card.word.lemma + (card.kase ? " " + caseLabel(card) : ""));
+      var example = card.kase && phrases[card.id] && phrases[card.id][0];
+      var greek = make("span", "greek", example ? example.t.join(" ") : card.word.lemma);
       greek.lang = "grc";
       li.appendChild(greek);
       li.appendChild(make("span", "gloss", card.meaning));
